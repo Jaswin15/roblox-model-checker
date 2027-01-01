@@ -46,11 +46,10 @@ def check_object(obj, depsgraph):
             return [("ERROR", "has no geometry")]
         mesh.calc_loop_triangles()
         triangles = len(mesh.loop_triangles)
-        lows = [min(v.co[i] for v in mesh.vertices) for i in range(3)]
-        highs = [max(v.co[i] for v in mesh.vertices) for i in range(3)]
     finally:
         evaluated.to_mesh_clear()
 
+    lows, highs = evaluated.bound_box[0], evaluated.bound_box[6]  # opposite corners
     issues = []
     if triangles > MAX_TRIANGLES:
         issues.append(("ERROR", f"{triangles:,} triangles (limit is {MAX_TRIANGLES:,})"))
