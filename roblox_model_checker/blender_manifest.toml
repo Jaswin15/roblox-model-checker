@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "roblox_model_checker"
+version = "0.1.0"
+name = "Roblox Model Checker"
+tagline = "Find common model problems before importing into Roblox"
+maintainer = "Roblox Model Checker contributors"
+type = "add-on"
+tags = ["Mesh", "Import-Export"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
